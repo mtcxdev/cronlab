@@ -28,7 +28,8 @@ export default function App(){
   useEffect(()=>{if(cron)store('cronlab.expression',cron.expression)},[cron]);
   useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),15000);return ()=>clearInterval(timer)},[]);
   useEffect(()=>{setNotice('')},[expression]);
-  const parts=expression.trim().split(/\s+/);
+  const slots=expression.split(' ');
+  const parts=slots.length===5?slots:expression.trim().split(/\s+/);
   const updateField=(index:number,value:string)=>{
     const next=parts.length===5?[...parts]:['*','*','*','*','*'];
     next[index]=value.replace(/\s/g,'');setExpression(next.join(' '));
